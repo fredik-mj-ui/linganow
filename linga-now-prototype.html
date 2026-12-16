@@ -893,13 +893,13 @@ function CpOrderPage({od,c,p,onBack,onRepeat}){let h=o.default.createElement;
  let sheetEl=send?h(CpSheet,{title:"Send receipt",onClose:()=>setSend(!1),footer:h(CpPrimary,{disabled:!ok,onClick:()=>{setSend(!1);setToast("Receipt sent to "+to.trim())}},"Send receipt")},T("Send a digital receipt for order "+od.num+".",{fontSize:"14px",lineHeight:"18px",color:q.tertiary}),seg,
   via==="Email"?h(TF,{key:"e",label:"Email",value:to,onChange:setTo,inputMode:"email"}):h(TF,{key:"t",label:"Phone number",value:to,onChange:x=>setTo(fmtPhone(x.replace(/\D/g,"").slice(0,10))),inputMode:"tel"})):null;
  return h("div",{className:"w-full flex flex-col overflow-hidden","data-cp-order-page":od.num,style:{backgroundColor:q.bg,height:"calc(var(--rvh) * 100)",position:"relative"}},
-  h("div",{className:"flex items-center shrink-0",style:{padding:"12px 4px 0"}},h("button",{onClick:onBack,"aria-label":"Back",className:"flex items-center justify-center active:opacity-60",style:{width:"48px",height:"48px"}},h(ya,{size:24,color:q.headings})),h("span",{className:"flex-1",style:{fontFamily:S,fontSize:"20px",lineHeight:"24px",fontWeight:500,color:q.headings}},"Order "+od.num),T("Closed",{fontSize:"14px",fontWeight:700,color:q.success,padding:"0 16px"})),
+  h("div",{className:"flex items-center shrink-0",style:{padding:"12px 4px 0"}},h("button",{onClick:onBack,"aria-label":"Back",className:"flex items-center justify-center active:opacity-60",style:{width:"48px",height:"48px"}},h(ya,{size:24,color:q.headings})),h("span",{className:"flex-1",style:{fontFamily:S,fontSize:"20px",lineHeight:"24px",fontWeight:500,color:q.headings}},"Order "+od.num),h("span",{style:{width:"48px"}})),
   h("div",{className:"flex-1 overflow-y-auto flex flex-col",style:{padding:"8px 20px 24px",gap:"24px"}},
    h("div",null,secHead("Order details"),card(...details.map(([l,v],i)=>line(l,v,i)))),
    h("div",null,secHead("Items"),card(...od.items.map((x,i)=>line((x.qty>1?x.qty+"\xD7 ":"")+x.name,cpFmtMoney(x.price*x.qty),i)))),
    h("div",null,secHead("Payment"),card(...pay.map(([l,v,b],i)=>line(l,v,i,b))))),
   h("div",{className:"shrink-0 flex flex-col",style:{padding:"12px 20px 24px",gap:"12px",backgroundColor:"#f2f0f0",borderTop:`1px solid ${q.borderDefault}`}},
-   h("div",{className:"flex",style:{gap:"12px"}},outBtn([h(MI,{key:"i",n:"print",size:20,color:q.actionText}),"Print receipt"],()=>setToast("Receipt sent to printer"),"print"),outBtn([h(MI,{key:"i",n:"mail",size:20,color:q.actionText}),"Send receipt"],openSend,"send")),
+   h("div",{className:"flex",style:{gap:"12px"}},outBtn([h(MI,{key:"i",n:"mail",size:20,color:q.actionText}),"Send receipt"],openSend,"send")),
    h(CpPrimary,{onClick:()=>onRepeat(od)},"Repeat order")),
   toast&&!send?h("div",{role:"status",style:{position:"absolute",left:"20px",right:"20px",bottom:"152px",padding:"14px 16px",borderRadius:"8px",backgroundColor:"#322f2f",color:"#fff",fontFamily:S,fontSize:"14px",zIndex:90}},toast):null,
   sheetEl)}
